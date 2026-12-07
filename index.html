@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111512">
+  <meta name="description" content="Timer de rounds e descanso para jiu-jitsu, disponível offline.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Ritmo — Timer de Jiu-Jitsu</title>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <a class="brand" href="./" aria-label="Ritmo, início"><span class="brand-icon">◈</span> RITMO <span class="brand-divider"></span><span class="brand-sub">JIU-JITSU TIMER</span></a>
+      <span class="header-note"><span class="status-dot"></span> SEU TEMPO DE TREINO</span>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow"><span></span> TREINE NO SEU RITMO</div>
+      <h1>Cada segundo <em>conta.</em></h1>
+      <p>Prepare o treino. Nós cuidamos do tempo.</p>
+    </section>
+
+    <div class="layout">
+      <section class="timer-card" aria-label="Cronômetro do treino">
+        <div class="card-heading"><span><span class="small-dot"></span> TEMPO DE TREINO</span><span id="session-status">PRONTO PARA COMEÇAR</span></div>
+        <div class="clock-wrap">
+          <svg id="clock" viewBox="0 0 400 400" aria-hidden="true"></svg>
+          <div class="clock-content">
+            <span class="phase" id="phase">ROUND</span>
+            <span class="time" id="time">03:00</span>
+            <span class="round-number" id="round-number">ROUND 01 <span>/</span> 05</span>
+            <span class="clock-line"></span>
+            <span class="next" id="next">A SEGUIR: DESCANSO · 01:00</span>
+          </div>
+        </div>
+        <p class="live" id="announcement" role="status" aria-live="polite"></p>
+        <div class="legend"><span><i class="legend-fight"></i> Luta</span><span><i class="legend-rest"></i> Descanso</span><span><i class="legend-done"></i> Concluído</span></div>
+        <div class="controls">
+          <button class="primary" id="start" type="button"><span aria-hidden="true">▶</span> Iniciar treino</button>
+          <button class="reset" id="reset" type="button" aria-label="Reiniciar treino" title="Reiniciar treino"><span aria-hidden="true">↻</span></button>
+        </div>
+        <div class="total-row"><span>DURAÇÃO TOTAL <b id="total">19:00</b></span><span id="remaining-label">TUDO PRONTO PARA O TREINO</span></div>
+        <p class="notice" id="notice" role="status"></p>
+      </section>
+
+      <aside class="settings-card">
+        <div class="settings-top"><span class="settings-icon">⌘</span><div><h2>Seu treino</h2><p>Configure antes de começar</p></div></div>
+        <form id="settings" novalidate>
+          <div class="field"><label for="rounds"><span>QUANTIDADE DE ROUNDS</span><span class="field-index">01</span></label><div class="input-shell"><input id="rounds" type="number" min="1" max="30" step="1" value="5" inputmode="numeric" required><span>ROUNDS</span></div><small>De 1 a 30 rounds</small></div>
+          <div class="field"><label for="fight"><span>TEMPO DE LUTA</span><span class="field-index">02</span></label><div class="input-shell"><input id="fight" type="text" value="03:00" inputmode="numeric" autocomplete="off" required aria-describedby="duration-hint"><span>MIN : SEG</span></div></div>
+          <div class="field"><label for="rest"><span>TEMPO DE DESCANSO</span><span class="field-index">03</span></label><div class="input-shell"><input id="rest" type="text" value="01:00" inputmode="numeric" autocomplete="off" required aria-describedby="duration-hint"><span>MIN : SEG</span></div><small id="duration-hint">Digite mm:ss ou 4 dígitos, como 0300. De 00:01 a 99:59.</small></div>
+          <p class="form-error" id="form-error" role="alert"></p>
+        </form>
+        <div class="settings-tip"><span>✦</span><p><strong>Foco no treino.</strong><br>Três bips avisam quando é hora de mudar.</p></div>
+      </aside>
+    </div>
+    <footer><span id="offline-status" role="status">VERIFICANDO USO OFFLINE...</span><span>OSS! <span class="footer-mark">◈</span></span></footer>
+  </main>
+  <script src="timer-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

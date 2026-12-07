@@ -1,0 +1,14 @@
+{
+  "name": "Ritmo — Timer de Jiu-Jitsu",
+  "short_name": "Ritmo",
+  "description": "Timer offline para rounds de jiu-jitsu.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101411",
+  "theme_color": "#111512",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
